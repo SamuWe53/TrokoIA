@@ -63,9 +63,13 @@ main{max-width:980px; margin:0 auto; padding:28px 16px 60px;}
 
 .details{display:none; margin-top:12px; padding-top:12px; border-top:1px dashed var(--border); font-size:13.5px;}
 .details.open{display:block;}
-.price-row{display:flex; justify-content:space-between; margin:6px 0; gap:8px;}
-.price-row span:first-child{color:var(--muted);}
-.price-row span:last-child{font-weight:600; text-align:right;}
+.price-row{display:flex; justify-content:space-between; align-items:center; margin:6px 0; gap:8px; flex-wrap:wrap;}
+.price-row span:first-child{color:var(--muted); flex-shrink:0;}
+.price-row .right{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.price-row span:last-child{font-weight:600;}
+.buy-btn{display:inline-block; font-size:11px; padding:4px 10px; border-radius:20px; text-decoration:none; font-weight:600; white-space:nowrap;}
+.buy-btn.ali{background:#ff5722; color:#fff;}
+.buy-btn.amz{background:#ff9900; color:#111;}
 
 .calc{
   margin-top:44px; background:var(--surface); border:1px solid var(--border);
@@ -128,8 +132,8 @@ const COMPONENTS = [
   {
     id:'esp32', cat:'core', name:'Placa Base', model:'ESP32-S3-DevKitC-1 N16R8 (pines soldados)',
     func:'Cerebro Wi‑Fi/BLE de Troko: procesa el audio, ejecuta la lógica de la IA y coordina el resto de componentes.',
-    ali:{range:'6,00 € – 8,00 €', avg:7.00, verif:false},
-    amz:{range:'13,00 € – 17,00 €', avg:15.00, verif:false},
+    ali:{range:'6,00 € – 8,00 €', avg:7.00, verif:false, url:'https://www.aliexpress.com/w/wholesale-ESP32-S3-DevKitC-1-N16R8.html'},
+    amz:{range:'13,00 € – 17,00 €', avg:15.00, verif:false, url:'https://www.amazon.es/s?k=ESP32-S3-DevKitC-1+N16R8'},
     icon:`<rect x="10" y="10" width="52" height="52" rx="6" fill="none" stroke="var(--accent)" stroke-width="3"/>
           <circle cx="24" cy="24" r="3" fill="var(--accent)"/><circle cx="40" cy="24" r="3" fill="var(--accent)"/>
           <rect x="20" y="34" width="24" height="14" rx="2" fill="var(--accent)" opacity=".25"/>
@@ -143,16 +147,16 @@ const COMPONENTS = [
   {
     id:'pantalla', cat:'core', name:'Pantalla', model:'TFT IPS 1.54" ST7789 (240×240 px, SPI)',
     func:'Muestra los ojos animados de Troko y sus distintos estados de ánimo o escucha.',
-    ali:{range:'3,50 € – 5,00 €', avg:4.25, verif:false},
-    amz:{range:'~24,14 € (BricoGeek, verificable) / ~10 € (Amazon, no verificable)', avg:24.14, verif:true},
+    ali:{range:'3,50 € – 5,00 €', avg:4.25, verif:false, url:'https://www.aliexpress.com/w/wholesale-TFT-IPS-1.54-ST7789-240x240-SPI.html'},
+    amz:{range:'~24,14 € (BricoGeek, verificable) / ~10 € (Amazon, no verificable)', avg:24.14, verif:true, url:'https://www.amazon.es/s?k=TFT+IPS+1.54+ST7789+240x240+SPI', url2:'https://bricogeek.com/shop/buscar?controller=search&s=ST7789+1.54'},
     icon:`<rect x="14" y="8" width="44" height="56" rx="8" fill="none" stroke="var(--accent)" stroke-width="3"/>
           <circle cx="28" cy="34" r="6" fill="var(--accent)"/><circle cx="44" cy="34" r="6" fill="var(--accent)"/>`
   },
   {
     id:'microfono', cat:'audio', name:'Micrófono', model:'INMP441 (I2S omnidireccional)',
     func:'Capta tu voz con cancelación de ruido básica para que Troko pueda escucharte con claridad.',
-    ali:{range:'2,00 € – 3,50 €', avg:2.75, verif:false},
-    amz:{range:'7,00 € – 9,50 €', avg:8.25, verif:false},
+    ali:{range:'2,00 € – 3,50 €', avg:2.75, verif:false, url:'https://www.aliexpress.com/w/wholesale-INMP441-I2S-microphone-module.html'},
+    amz:{range:'7,00 € – 9,50 €', avg:8.25, verif:false, url:'https://www.amazon.es/s?k=INMP441+I2S+microfono+modulo+ESP32'},
     icon:`<rect x="28" y="6" width="16" height="30" rx="8" fill="var(--accent)" opacity=".3"/>
           <path d="M18 30a18 18 0 0 0 36 0" fill="none" stroke="var(--accent)" stroke-width="3"/>
           <line x1="36" y1="48" x2="36" y2="60" stroke="var(--accent)" stroke-width="3"/>
@@ -161,8 +165,8 @@ const COMPONENTS = [
   {
     id:'ampli', cat:'audio', name:'Amplificador', model:'MAX98357A (I2S mono Clase D, 3W)',
     func:'Amplifica la señal digital de voz generada por la IA antes de enviarla al altavoz.',
-    ali:{range:'2,00 € – 3,50 €', avg:2.75, verif:false},
-    amz:{range:'7,50 € – 10,50 €', avg:9.00, verif:false},
+    ali:{range:'2,00 € – 3,50 €', avg:2.75, verif:false, url:'https://www.aliexpress.com/w/wholesale-MAX98357A-I2S-amplifier-module.html'},
+    amz:{range:'7,50 € – 10,50 €', avg:9.00, verif:false, url:'https://www.amazon.es/s?k=MAX98357A+I2S+amplificador+clase+D'},
     icon:`<path d="M8 36h12l16-18v36l-16-18H8z" fill="var(--accent)" opacity=".35" stroke="var(--accent)" stroke-width="2"/>
           <path d="M44 24a16 16 0 0 1 0 24" fill="none" stroke="var(--accent)" stroke-width="3"/>
           <path d="M52 16a26 26 0 0 1 0 40" fill="none" stroke="var(--accent)" stroke-width="3"/>`
@@ -170,8 +174,8 @@ const COMPONENTS = [
   {
     id:'altavoz', cat:'audio', name:'Altavoz', model:'Mini altavoz 3W 4Ω (30-40 mm, caja resonancia)',
     func:'Reproduce la voz de Troko con buena claridad gracias a su caja de resonancia.',
-    ali:{range:'1,50 € – 3,00 €', avg:2.25, verif:false},
-    amz:{range:'6,00 € – 9,00 €', avg:7.50, verif:false},
+    ali:{range:'1,50 € – 3,00 €', avg:2.25, verif:false, url:'https://www.aliexpress.com/w/wholesale-3W-4ohm-speaker-40mm-mini.html'},
+    amz:{range:'6,00 € – 9,00 €', avg:7.50, verif:false, url:'https://www.amazon.es/s?k=altavoz+mini+3W+4+ohmios+40mm+arduino'},
     icon:`<circle cx="36" cy="36" r="26" fill="none" stroke="var(--accent)" stroke-width="3"/>
           <circle cx="36" cy="36" r="14" fill="var(--accent)" opacity=".3"/>
           <circle cx="36" cy="36" r="5" fill="var(--accent)"/>`
@@ -179,16 +183,16 @@ const COMPONENTS = [
   {
     id:'pulsador', cat:'opcional', name:'Pulsador (Opcional)', model:'TTP223 táctil capacitivo o pulsador 6×6 mm',
     func:'Despierta al robot o interrumpe la respuesta que está dando en ese momento.',
-    ali:{range:'1,00 € – 1,50 €', avg:1.25, verif:false},
-    amz:{range:'4,00 € – 6,00 €', avg:5.00, verif:false},
+    ali:{range:'1,00 € – 1,50 €', avg:1.25, verif:false, url:'https://www.aliexpress.com/w/wholesale-TTP223-capacitive-touch-module.html'},
+    amz:{range:'4,00 € – 6,00 €', avg:5.00, verif:false, url:'https://www.amazon.es/s?k=TTP223+sensor+tactil+capacitivo+modulo'},
     icon:`<circle cx="36" cy="36" r="24" fill="none" stroke="var(--accent)" stroke-width="3"/>
           <circle cx="36" cy="36" r="12" fill="var(--accent)" opacity=".4"/>`
   },
   {
     id:'cables', cat:'core', name:'Cableado y Energía', model:'Dupont hembra-hembra (10 cm) + cable USB-C de datos',
     func:'Conexión interna entre componentes y alimentación de Troko a 5V.',
-    ali:{range:'2,50 € – 4,00 €', avg:3.25, verif:false},
-    amz:{range:'7,00 € – 9,00 €', avg:8.00, verif:false},
+    ali:{range:'2,50 € – 4,00 €', avg:3.25, verif:false, url:'https://www.aliexpress.com/w/wholesale-dupont-cable-female-female-10cm.html'},
+    amz:{range:'7,00 € – 9,00 €', avg:8.00, verif:false, url:'https://www.amazon.es/s?k=cables+dupont+hembra+hembra+10cm+ESP32+USB-C'},
     icon:`<path d="M8 20c20 0 10 32 30 32" fill="none" stroke="var(--accent)" stroke-width="3"/>
           <path d="M8 52c20 0 10-32 30-32" fill="none" stroke="var(--accent)" stroke-width="3"/>
           <circle cx="8" cy="20" r="4" fill="var(--accent)"/><circle cx="8" cy="52" r="4" fill="var(--accent)"/>
@@ -211,8 +215,21 @@ function render(filter){
       <div class="func">${c.func}</div>
       <div class="expand-hint">Toca para ver precios ▾</div>
       <div class="details">
-        <div class="price-row"><span>AliExpress Choice</span><span>${c.ali.range}</span></div>
-        <div class="price-row"><span>Amazon.es / BricoGeek</span><span>${c.amz.range}</span></div>
+        <div class="price-row">
+          <span>🟠 AliExpress</span>
+          <div class="right">
+            <span>${c.ali.range}</span>
+            <a class="buy-btn ali" href="${c.ali.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Buscar</a>
+          </div>
+        </div>
+        <div class="price-row">
+          <span>🛒 Amazon.es</span>
+          <div class="right">
+            <span>${c.amz.range}</span>
+            <a class="buy-btn amz" href="${c.amz.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Buscar</a>
+            ${c.amz.url2 ? `<a class="buy-btn amz" href="${c.amz.url2}" target="_blank" rel="noopener" onclick="event.stopPropagation()">BricoGeek</a>` : ''}
+          </div>
+        </div>
       </div>`;
     card.addEventListener('click', ()=>{
       const d = card.querySelector('.details');
